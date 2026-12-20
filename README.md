@@ -183,23 +183,6 @@ helm rollback bookmyspot 1 -n bookmyspot
 helm uninstall bookmyspot -n bookmyspot
 ```
  
-## 8. Plan pentru prezentarea live (15 min + 5 min întrebări)
-* **0–2 min:** Arhitectură, componente proprii vs suport, flux HTTP REST, index unic MongoDB.
-* **2–3 min:** `helm lint` și `helm template`.
-* **3–5 min:** `helm upgrade --install` într-un namespace curat + `kubectl get pods,svc,pvc,hpa`.
-* **5–7 min:** Flux complet (listare săli → rezervare → conflict `409` → anulare).
-* **7–9 min:** Ștergerea pod-ului `bookmyspot-mongodb-0` + verificarea persistenței (PVC).
-* **9–10 min:** Prometheus (`2/2 up`, metrici, alerte), Grafana (4 grafice), SLI/SLO (`slo.promql`).
-* **10–12 min:** Load testing cu Locust + scalare HPA peste 2 replici.
-* **12–13 min:** Activare `values-incident.yaml` (`+2s`), creștere p95 / alertă, revenire la `values-demo.yaml`.
-* **13–15 min:** Upgrade `1.1.0`, `helm history`, `helm rollback 1` și `helm uninstall`.
- 
-## 9. Rezolvare rapidă pentru probleme frecvente
-* **PowerShell nu rulează `./scripts/*.sh`:** deschide **Git Bash** în VS Code sau rulează comenzile directe de mai sus.
-* **`Metrics API not available` la HPA:** aplică patch-ul `--kubelet-insecure-tls` folosind `--patch-file` (nu JSON inline în PowerShell).
-* **Grafana arată `No data` / Prometheus `0 series`:** verifică `kubectl get servicemonitor -n bookmyspot` și că `backend-service.yaml` conține `app.kubernetes.io/instance: bookmyspot` în `metadata.labels`.
-* **Eroare `function "endpoint" not defined` la `helm lint`:** scapă `{{endpoint}}` în `dashboard-configmap.yaml` ca `{{ "{{endpoint}}" }}`.
- 
 ## Contribuția membrilor echipei
 - **Membru 1 Iulia (Frontend, Backend & Database)** — Pagini HTML/CSS/JS/Bootstrap, integrare REST API, `nginx.conf`, Dockerfile frontend.
  — Flask API, PyMongo, index unic anti-conflict, bootstrap idempotent în `/health/ready`, metrici Prometheus, teste pytest, Dockerfile backend.
