@@ -5,7 +5,7 @@ metadata:
   namespace: {{ .Release.Namespace }}
   labels:
     {{- include "bookmyspot.labels" . | nindent 4 }}
-    app.kubernetes.io/component: backend
+    {{- include "bookmyspot.selectorLabels" (dict "Release" .Release "component" "backend") | nindent 4 }}
 spec:
   type: {{ .Values.backend.service.type }}
   ports:
