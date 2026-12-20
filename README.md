@@ -155,7 +155,7 @@ kubectl port-forward -n monitoring svc/kube-prometheus-stack-grafana 3000:80    
  
 # Verificare date persistente MongoDB
 kubectl exec -it bookmyspot-mongodb-0 -n bookmyspot -- mongosh -u bms_user -p change-me-demo-pass --authenticationDatabase admin
-# -> use bookmyspot  |  db.rooms.find().pretty()  |  db.reservations.find().pretty()  |  exit
+# -> use bookmyspot  |  show collections  |  db.rooms.find().pretty()  |  db.rooms.find().pretty()  |  db.reservations.find().pretty()  |  exit
  
 # Test persistenta (datele raman dupa recrearea pod-ului)
 kubectl delete pod bookmyspot-mongodb-0 -n bookmyspot
@@ -167,9 +167,28 @@ kubectl get pods -n bookmyspot -w
 # 1. Smoke test (in Git Bash)
 ./scripts/smoke-test.sh
  
-# 2. Trafic Locust & HPA (2 terminale)
+```
+Ce face pas cu pas:
+Deschide temporar 2 port-forward-uri în fundal (frontend pe 18080, backend pe 15000).
+Apelează pe rând 5 endpoint-uri:
+GET /healthz (frontend) → trebuie să afișeze ok
+GET /health/live (backend) → {"status":"alive","version":"1.0.0"}
+GET /health/ready (backend + ping MongoDB) → {"database":"connected","status":"ready",...}
+GET /api/rooms → primele 300 caractere din lista sălilor din MongoDB
+GET /metrics → primele linii cu metrici bookmyspot_http_requests... / bookmyspot_reservations_created...
+Oprește automat cele 2 port-forward-uri temporare (trap) și afișează la final:
+Smoke test finalizat cu succes!
+
+# 2. Trafic Locust & HPA (3 terminale PowerShell — port 18080 evita conflictele locale pe 8080)
+# Terminal 1: port-forward accesibil din containerul Docker
+kubectl port-forward --address 0.0.0.0 -n bookmyspot svc/bookmyspot-frontend 18080:80
+# Terminal 2: monitorizare HPA (scalare 2 -> 4 replici)
 kubectl get hpa -n bookmyspot -w
-locust -f scripts/load-test.py --host http://localhost:8080 --users 40 --spawn-rate 10 --run-time 3m --headless
+# Terminal 3: generare trafic prin imaginea oficiala Locust (fara instalare locala)
+docker run --rm -v "${PWD}/scripts:/mnt/locust" locustio/locust -f /mnt/locust/load-test.py --host http://host.docker.internal:18080 --users 40 --spawn-rate 10 --run-time 3m --headless
+# (Alternativa daca Locust este instalat local cu pip:
+#  python -m locust -f scripts/load-test.py --host http://localhost:8080 --users 40 --spawn-rate 10 --run-time 3m --headless)
+# Rezultat verificat: 4014 cereri (54.06 req/s), mediana 37ms, CPU 3% -> 123% -> 283%/60%, HPA 2 -> 4 replici.
  
 # 3. Defect controlat (sau ./scripts/incident.sh on / off in Git Bash)
 helm upgrade bookmyspot ./helm/bookmyspot -n bookmyspot -f ./helm/bookmyspot/values-demo.yaml -f ./helm/bookmyspot/values-incident.yaml
