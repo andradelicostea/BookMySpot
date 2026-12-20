@@ -95,7 +95,9 @@ docker run --rm -e PYTHONPATH=/app -v "${PWD}/backend:/app" -w /app ghcr.io/<git
 # Rulare rapida fara Kubernetes (doar pentru dev)
 cp .env.example .env
 docker compose up -d --build
-# Frontend: http://localhost:8080 | Backend: http://localhost:5000/api/rooms | Metrici: :5000/metrics
+#Frontend: http://localhost:8080
+#API Backend: http://localhost:5000/api/rooms
+#Metrici: http://localhost:5000/metrics
 docker compose down
 ```
  
