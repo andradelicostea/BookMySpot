@@ -90,8 +90,7 @@ Git, Docker Desktop, `kubectl`, Helm, `kind` (sau `minikube`), Python 3.12+ (op»
  
 ```bash
 # Build imagini versionate si teste unitare backend (Bash)
-./scripts/build.sh 1.0.0
-pytest backend/tests
+docker run --rm -e PYTHONPATH=/app -v "${PWD}/backend:/app" -w /app ghcr.io/<github_username>/bookmyspot-backend:1.0.0 python -m pytest tests -v
  
 # Rulare rapida fara Kubernetes (doar pentru dev)
 cp .env.example .env
