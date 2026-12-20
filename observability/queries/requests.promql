@@ -1,0 +1,8 @@
+# Total cereri HTTP pe secunda (RPS)
+sum(rate(bookmyspot_http_requests_total[5m]))
+
+# RPS defalcat pe endpoint si status
+sum by (endpoint, status) (rate(bookmyspot_http_requests_total[1m]))
+
+# Rezervari create pe minut
+rate(bookmyspot_reservations_created_total[5m]) * 60

@@ -1,0 +1,42 @@
+{{- if .Values.observability.prometheusRule.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ include "bookmyspot.fullname" . }}-alerts
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "bookmyspot.labels" . | nindent 4 }}
+    release: {{ .Values.observability.prometheusRule.releaseLabel | quote }}
+spec:
+  groups:
+    - name: bookmyspot.slo.rules
+      rules:
+        - alert: BookMySpotHighErrorRate
+          expr: |
+            (
+              sum(rate(bookmyspot_http_requests_total{status=~"5.."}[5m]))
+              /
+              clamp_min(sum(rate(bookmyspot_http_requests_total[5m])), 0.001)
+            ) > {{ .Values.observability.prometheusRule.errorRateThreshold }}
+          for: 1m
+          labels:
+            severity: critical
+            service: bookmyspot-backend
+          annotations:
+            summary: "Rata ridicata de erori HTTP 5xx in BookMySpot"
+            description: "Peste {{ mul .Values.observability.prometheusRule.errorRateThreshold 100 }}% din cererile HTTP esueaza cu 5xx in ultimele 5 minute."
+
+        - alert: BookMySpotHighLatency
+          expr: |
+            histogram_quantile(
+              0.95,
+              sum by (le) (rate(bookmyspot_http_request_duration_seconds_bucket[5m]))
+            ) > {{ .Values.observability.prometheusRule.latencyP95ThresholdSeconds }}
+          for: 1m
+          labels:
+            severity: warning
+            service: bookmyspot-backend
+          annotations:
+            summary: "Latenta p95 depaseste SLO in BookMySpot"
+            description: "Latenta p95 este peste {{ .Values.observability.prometheusRule.latencyP95ThresholdSeconds }}s timp de cel putin 1 minut."
+{{- end }}

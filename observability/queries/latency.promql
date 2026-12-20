@@ -1,0 +1,8 @@
+# Latenta p50 (mediana)
+histogram_quantile(0.50, sum by (le) (rate(bookmyspot_http_request_duration_seconds_bucket[5m])))
+
+# Latenta p95 (folosita in SLO: tinta < 0.5s)
+histogram_quantile(0.95, sum by (le) (rate(bookmyspot_http_request_duration_seconds_bucket[5m])))
+
+# Latenta p99
+histogram_quantile(0.99, sum by (le) (rate(bookmyspot_http_request_duration_seconds_bucket[5m])))

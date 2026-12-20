@@ -1,0 +1,7 @@
+# Activare scenariu controlat de defect:
+# helm upgrade bookmyspot ./helm/bookmyspot -n bookmyspot -f ./helm/bookmyspot/values-demo.yaml -f ./helm/bookmyspot/values-incident.yaml
+faultInjection:
+  enabled: true
+  mode: latency
+  delaySeconds: 2
+  errorRate: 0

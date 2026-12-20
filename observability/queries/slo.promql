@@ -1,0 +1,11 @@
+# SLI: Procentul cererilor HTTP finalizate fara erori 5xx (SLO >= 99%)
+(
+  1 - (
+    sum(rate(bookmyspot_http_requests_total{status=~"5.."}[5m]))
+    /
+    clamp_min(sum(rate(bookmyspot_http_requests_total[5m])), 0.001)
+  )
+) * 100
+
+# Verificare conformitate SLO latenta p95 (< 0.5s)
+histogram_quantile(0.95, sum by (le) (rate(bookmyspot_http_request_duration_seconds_bucket[5m]))) < 0.5

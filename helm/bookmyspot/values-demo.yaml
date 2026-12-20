@@ -1,0 +1,28 @@
+frontend:
+  replicaCount: 2
+  image:
+    tag: "1.0.0"
+  service:
+    type: NodePort
+    nodePort: 30080
+
+backend:
+  replicaCount: 2
+  image:
+    tag: "1.0.0"
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 60
+
+mongodb:
+  persistence:
+    enabled: true
+    size: 1Gi
+
+faultInjection:
+  enabled: false
+  mode: latency
+  delaySeconds: 0
+  errorRate: 0

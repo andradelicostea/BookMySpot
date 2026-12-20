@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BookMySpot — Rezervări Săli</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-md bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">BookMySpot</a>
+      <div class="navbar-nav ms-auto gap-2">
+        <a class="nav-link" href="rooms.html">Săli</a>
+        <a class="nav-link" href="reservations.html">Rezervările mele</a>
+        <a class="nav-link" href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <h1 class="display-6 fw-bold mb-3">Rezervă rapid săli de studiu și conferință</h1>
+        <p class="text-secondary fs-5 mb-4">
+          Consultă spațiile disponibile, alege intervalul orar potrivit și confirmă rezervarea instant.
+          Toate datele sunt validate în API-ul Flask și persistate în MongoDB.
+        </p>
+        <div class="d-flex gap-3">
+          <a href="rooms.html" class="btn btn-primary px-4 py-2">Vezi sălile disponibile</a>
+          <a href="reservations.html" class="btn btn-outline-secondary px-4 py-2">Rezervările mele</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="bms-card p-4">
+          <h6 class="fw-semibold mb-3">Cum funcționează</h6>
+          <ol class="text-secondary small mb-0 ps-3">
+            <li class="mb-2">Alegi o sală din lista spațiilor active.</li>
+            <li class="mb-2">Selectezi data și verifici intervalele orare libere (08:00–20:00).</li>
+            <li class="mb-2">Confirmi rezervarea cu protecție împotriva dublării (index unic MongoDB).</li>
+            <li>Poți consulta sau anula rezervarea oricând din secțiunea Rezervările mele.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

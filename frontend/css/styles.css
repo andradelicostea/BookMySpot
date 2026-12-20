@@ -1,0 +1,64 @@
+:root {
+  --bms-primary: #2563eb;
+  --bms-primary-dark: #1d4ed8;
+  --bms-surface: #ffffff;
+  --bms-bg: #f8fafc;
+  --bms-border: #e2e8f0;
+  --bms-text: #0f172a;
+  --bms-muted: #64748b;
+}
+
+body {
+  background-color: var(--bms-bg);
+  color: var(--bms-text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.bms-card {
+  background: var(--bms-surface);
+  border: 1px solid var(--bms-border);
+  border-radius: 10px;
+}
+
+.slot-btn {
+  border: 1px solid var(--bms-border);
+  background: #ffffff;
+  color: var(--bms-text);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.15s ease;
+}
+
+.slot-btn:hover:not(:disabled) {
+  border-color: var(--bms-primary);
+  background: #eff6ff;
+}
+
+.slot-btn.selected {
+  background: var(--bms-primary);
+  border-color: var(--bms-primary);
+  color: #ffffff;
+}
+
+.slot-btn:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.btn-primary {
+  background-color: var(--bms-primary);
+  border-color: var(--bms-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--bms-primary-dark);
+  border-color: var(--bms-primary-dark);
+}

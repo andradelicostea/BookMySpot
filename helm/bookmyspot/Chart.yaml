@@ -1,0 +1,12 @@
+apiVersion: v2
+name: bookmyspot
+description: Helm chart pentru aplicatia cloud-native BookMySpot (Frontend Nginx, Backend Flask, MongoDB StatefulSet, HPA, Observabilitate)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - bookmyspot
+  - flask
+  - mongodb
+  - kubernetes
+  - prometheus

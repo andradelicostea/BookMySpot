@@ -1,0 +1,33 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: bookmyspot-standalone-alerts
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: bookmyspot.slo.rules
+      rules:
+        - alert: BookMySpotHighErrorRate
+          expr: |
+            (
+              sum(rate(bookmyspot_http_requests_total{status=~"5.."}[5m]))
+              /
+              clamp_min(sum(rate(bookmyspot_http_requests_total[5m])), 0.001)
+            ) > 0.05
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Rata de erori 5xx > 5% in BookMySpot"
+        - alert: BookMySpotHighLatency
+          expr: |
+            histogram_quantile(
+              0.95,
+              sum by (le) (rate(bookmyspot_http_request_duration_seconds_bucket[5m]))
+            ) > 0.5
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Latenta p95 > 500ms in BookMySpot"

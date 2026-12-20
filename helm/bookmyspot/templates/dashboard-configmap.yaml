@@ -1,0 +1,73 @@
+{{- if .Values.observability.grafanaDashboard.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "bookmyspot.fullname" . }}-grafana-dashboard
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "bookmyspot.labels" . | nindent 4 }}
+    grafana_dashboard: {{ .Values.observability.grafanaDashboard.folderLabel | quote }}
+data:
+  bookmyspot-dashboard.json: |-
+    {
+      "title": "BookMySpot - Observability Dashboard",
+      "uid": "bookmyspot-overview",
+      "schemaVersion": 39,
+      "version": 1,
+      "refresh": "10s",
+      "panels": [
+        {
+          "id": 1,
+          "title": "Cereri HTTP pe secunda (RPS)",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+          "targets": [
+            {
+              "expr": "sum by (endpoint) (rate(bookmyspot_http_requests_total[1m]))",
+              "legendFormat": "{{endpoint}}"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Latenta p95 (secunde) vs SLO 0.5s",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+          "targets": [
+            {
+              "expr": "histogram_quantile(0.95, sum by (le) (rate(bookmyspot_http_request_duration_seconds_bucket[5m])))",
+              "legendFormat": "p95"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "title": "Rezervari create / min",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+          "targets": [
+            {
+              "expr": "rate(bookmyspot_reservations_created_total[5m]) * 60",
+              "legendFormat": "Rezervari/min"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "title": "Erori 5xx si Conflicte 409",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+          "targets": [
+            {
+              "expr": "sum(rate(bookmyspot_http_requests_total{status=~\"5..\"}[5m]))",
+              "legendFormat": "Erori 5xx / s"
+            },
+            {
+              "expr": "rate(bookmyspot_reservation_conflicts_total[5m])",
+              "legendFormat": "Conflicte 409 / s"
+            }
+          ]
+        }
+      ]
+    }
+{{- end }}

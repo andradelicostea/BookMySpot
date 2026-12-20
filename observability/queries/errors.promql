@@ -1,0 +1,7 @@
+# Rata erorilor tehnice HTTP 5xx (0..1)
+sum(rate(bookmyspot_http_requests_total{status=~"5.."}[5m]))
+/
+clamp_min(sum(rate(bookmyspot_http_requests_total[5m])), 0.001)
+
+# Rata conflictelor functionale (409 - NU este eroare de server)
+rate(bookmyspot_reservation_conflicts_total[5m])
