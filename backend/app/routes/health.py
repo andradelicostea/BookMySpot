@@ -1,5 +1,5 @@
 from flask import Blueprint, current_app, jsonify
-from ..database import get_client
+from ..database import bootstrap_if_needed, get_client
 
 health_bp = Blueprint("health", __name__)
 
@@ -20,6 +20,7 @@ def readiness():
     try:
         client = get_client()
         client.admin.command("ping")
+        bootstrap_if_needed()
         return jsonify({
             "status": "ready",
             "database": "connected",

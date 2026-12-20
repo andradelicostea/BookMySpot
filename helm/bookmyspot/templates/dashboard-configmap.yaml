@@ -24,7 +24,7 @@ data:
           "targets": [
             {
               "expr": "sum by (endpoint) (rate(bookmyspot_http_requests_total[1m]))",
-              "legendFormat": "{{endpoint}}"
+              "legendFormat": "{{ "{{endpoint}}" }}"
             }
           ]
         },
